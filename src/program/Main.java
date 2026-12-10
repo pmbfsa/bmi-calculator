@@ -1,29 +1,20 @@
 package program;
 
+import javax.swing.JOptionPane;
 import java.util.Locale;
-import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         Locale.setDefault(Locale.US);
 
-        Scanner sc = new Scanner(System.in);
-
-        System.out.println("BMI Calculator");
-
-        System.out.print("Type your height (m): ");
-        double height = sc.nextDouble();
-
-        System.out.print("Type your weight (kg): ");
-        double weight = sc.nextDouble();
+        double height = Double.parseDouble(JOptionPane.showInputDialog(null, "Type your height (m):", "BMI Calculator", JOptionPane.QUESTION_MESSAGE));
+        double weight = Double.parseDouble(JOptionPane.showInputDialog(null, "Type your weight (kg):", "BMI Calculator", JOptionPane.QUESTION_MESSAGE));
 
         double bmi = weight / (height * height);
 
-        String classification = getClassification(bmi);
+        String message = String.format("Your BMI is \"%.2f\" and the classification is \"%s\"", bmi, getClassification(bmi));
 
-        System.out.printf("Your BMI is %.2f and the classification is \"%s\"\n", bmi, classification);
-
-        sc.close();
+        JOptionPane.showMessageDialog(null, message, "BMI Calculator", JOptionPane.INFORMATION_MESSAGE);
     }
 
     private static String getClassification(double bmi) {
